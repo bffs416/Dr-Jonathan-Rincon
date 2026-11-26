@@ -315,25 +315,19 @@ export default function RootLayout({
             `,
           }}
         />
-        
-        {/* Google Ads Conversion Snippet */}
-        <Script id="google-ads-conversion" strategy="lazyOnload">
+
+        {/* Google Ads Tag */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-831488930"
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
           {`
-            function gtag_report_conversion(url) {
-              var callback = function () {
-                if (typeof(url) != 'undefined') {
-                  window.location = url;
-                }
-              };
-              window.gtag('event', 'conversion', {
-                  'send_to': 'AW-17663251036/PAwiCM6evbAbENykv-ZB',
-                  'value': 1.0,
-                  'currency': 'COP',
-                  'event_callback': callback
-              });
-              return false;
-            }
-            window.gtag_report_conversion = gtag_report_conversion;
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', 'AW-831488930');
           `}
         </Script>
         
